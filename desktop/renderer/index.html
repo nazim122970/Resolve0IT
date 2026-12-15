@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src http://localhost:3000; style-src 'self' 'unsafe-inline'; script-src 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ResolveIT</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<section class="login" id="login" data-r="student">
+  <div class="brand">
+    <h1>ResolveIT</h1>
+    <p>One helpdesk system. Every person signs in as their own role and sees the right tools.</p>
+  </div>
+  <div class="fw">
+    <div class="choose" id="choose">
+      <h2>Welcome to ResolveIT</h2>
+      <p>Choose how you want to sign in.</p>
+      <button class="b rolebtn pill" type="button" data-r="student"><span>Student</span><small>Open tickets and track them</small></button>
+      <button class="b rolebtn rd tl" type="button" data-r="technician"><span>Technician</span><small>Work on assigned tickets</small></button>
+      <button class="b rolebtn sq vi" type="button" data-r="admin"><span>Admin</span><small>Assign, manage assets and reports</small></button>
+    </div>
+    <form class="box hide" id="lf" novalidate>
+      <div class="seg s3 tabs" style="--i:0"><i></i><button type="button" data-r="student" class="on">Student</button><button type="button" data-r="technician">Technician</button><button type="button" data-r="admin">Admin</button></div>
+      <h2 id="lt">Student sign in</h2>
+      <label>Email<input id="em" type="email" autocomplete="username"></label>
+      <label>Password<input id="pw" type="password" autocomplete="current-password"></label>
+      <p class="er" id="msg" role="alert"></p>
+      <button class="b pill g" type="submit">Sign in</button>
+      <button class="lk hide" type="button" id="toReg">New here? Create a student account</button>
+      <p class="hint" id="hint"></p>
+      <button class="lk backlink" type="button">&larr; Back to role selection</button>
+    </form>
+    <form class="box hide" id="rf" novalidate>
+      <div class="seg s3 tabs" style="--i:0"><i></i><button type="button" data-r="student" class="on">Student</button><button type="button" data-r="technician">Technician</button><button type="button" data-r="admin">Admin</button></div>
+      <h2>Create student account</h2>
+      <label>Full name<input id="rn" type="text"></label>
+      <label>DIU email<input id="re" type="email" placeholder="251-35-049@diu.edu.bd"></label>
+      <label>Password<input id="rp" type="password" placeholder="At least 6 characters"></label>
+      <label>Confirm password<input id="rc" type="password"></label>
+      <p class="er" id="rmsg" role="alert"></p>
+      <button class="b pill g" type="submit">Create account</button>
+      <button class="lk" type="button" id="toLog">Already have an account? Sign in</button>
+      <button class="lk backlink" type="button">&larr; Back to role selection</button>
+    </form>
+  </div>
+</section>
+<div class="shell hide" id="app"><aside id="side"></aside><main id="main"></main></div>
+<div class="toast hide" id="toast" role="status"></div>
+<script src="js/api.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
